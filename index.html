@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farewell &amp; Best Wishes — Ms. Maleesha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--rose:#8b4647;--rose2:#b66c6c;--gold:#c89d7c;--ink:#2f2323;--soft:#5c4949}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);
+      background:radial-gradient(circle at 15% 15%,rgba(235,187,182,.4),transparent 45%),
+                 radial-gradient(circle at 85% 85%,rgba(226,179,165,.38),transparent 48%),
+                 linear-gradient(145deg,#fdf8f5 0%,#f9ebe6 55%,#f3dcd5 100%);
+      overflow-x:hidden;-webkit-font-smoothing:antialiased
+    }
+    #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+    .music-btn{
+      position:fixed;top:14px;right:14px;z-index:50;padding:8px 14px;border-radius:99px;
+      border:1px solid rgba(200,157,124,.5);background:rgba(255,252,249,.86);
+      backdrop-filter:blur(8px);color:var(--rose);font:500 12px 'Montserrat',sans-serif;cursor:pointer
+    }
+    .stage{
+      position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;padding:32px 16px 46px
+    }
+    /* Envelope Intro */
+    .intro{display:flex;flex-direction:column;align-items:center;text-align:center;transition:.75s ease}
+    .intro.hide{opacity:0;transform:scale(.94) translateY(-14px);pointer-events:none;position:absolute}
+    .kicker{font:500 11px 'Montserrat',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--rose2);margin-bottom:8px}
+    .intro h1{font:400 clamp(2.5rem,9vw,3.7rem)/1.15 'Great Vibes',cursive;color:var(--rose);margin-bottom:6px}
+    .intro p.sub{font-size:1.15rem;font-style:italic;color:var(--soft);margin-bottom:30px}
+    .env-wrap{width:min(310px,84vw);height:min(205px,55vw);perspective:1000px;cursor:pointer;animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .env{position:relative;width:100%;height:100%;border-radius:12px;background:linear-gradient(160deg,#fffaf6,#f7e6e0);
+         box-shadow:0 20px 45px rgba(139,70,71,.2);border:1px solid rgba(200,157,124,.45)}
+    .letter{position:absolute;inset:14% 7% 12%;background:#fffdf9;border-radius:6px;border:1px solid rgba(200,157,124,.4);
+            display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+    .letter span{font:1.65rem 'Great Vibes',cursive;color:var(--rose)}
+    .letter small{font:9px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+    .front{position:absolute;inset:0;z-index:3;border-radius:12px;overflow:hidden;pointer-events:none}
+    .front::before{content:'';position:absolute;inset:0;background:linear-gradient(33deg,#f3dcd5 49.5%,transparent 50%),linear-gradient(-33deg,#f6e2dc 49.5%,transparent 50%)}
+    .front::after{content:'';position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(#faeae5,#f3dad2);clip-path:polygon(0 100%,50% 8%,100% 100%)}
+    .flap{position:absolute;top:0;left:0;right:0;height:58%;z-index:4;transform-origin:top center;transition:transform .75s ease,z-index .1s .35s}
+    .flap::before{content:'';position:absolute;inset:0;background:linear-gradient(#fff9f5,#f5e0d9);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 4px 6px rgba(139,70,71,.14))}
+    .seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-44%);z-index:6;width:62px;height:62px;border-radius:50%;
+          background:radial-gradient(circle at 30% 30%,#c77b7b,#9b4f51 60%,#773638);border:2px solid rgba(235,198,178,.6);
+          box-shadow:0 8px 18px rgba(119,54,56,.35);display:flex;align-items:center;justify-content:center;color:#fff6f2;transition:.35s}
+    .seal span{font:1.85rem 'Great Vibes',cursive}
+    .env-wrap.open{animation:none}
+    .env-wrap.open .seal{opacity:0;transform:translate(-50%,-44%) scale(.7)}
+    .env-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+    .env-wrap.open .letter{transform:translateY(-60px)}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:99px;
+      font:500 12.5px 'Montserrat',sans-serif;letter-spacing:.08em;cursor:pointer;transition:.22s;border:none
+    }
+    .btn-primary{background:linear-gradient(135deg,#a6595b,#8b4647);color:#fffaf7;box-shadow:0 10px 24px rgba(139,70,71,.28)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-sec{border:1px solid rgba(196,148,122,.6);background:rgba(255,252,249,.9);color:var(--rose)}
+    .open-btn{margin-top:28px;text-transform:uppercase}
+    /* Main Card */
+    .card-box{width:100%;max-width:820px;display:none;opacity:0;transform:translateY(28px) scale(.97);transition:.9s cubic-bezier(.22,1,.36,1)}
+    .card-box.visible{display:block}
+    .card-box.show{opacity:1;transform:none}
+    .card{
+      position:relative;border-radius:18px;padding:clamp(16px,4vw,42px);overflow:hidden;
+      background:radial-gradient(circle at 0 0,rgba(244,212,206,.4),transparent 35%),
+                 radial-gradient(circle at 100% 0,rgba(244,212,206,.4),transparent 35%),
+                 radial-gradient(circle at 0 100%,rgba(244,212,206,.35),transparent 35%),
+                 radial-gradient(circle at 100% 100%,rgba(244,212,206,.4),transparent 35%),
+                 linear-gradient(160deg,#fffdf9,#fdf6f1 50%,#fcf1eb);
+      box-shadow:0 24px 60px rgba(120,62,62,.15);border:1px solid rgba(200,157,124,.4)
+    }
+    .frame1{border:1.5px solid rgba(196,148,122,.65);border-radius:10px;padding:6px}
+    .frame2{position:relative;z-index:2;border:1px solid rgba(196,148,122,.42);border-radius:7px;padding:clamp(34px,5.5vw,56px) clamp(18px,5vw,60px);text-align:center}
+    .corner{position:absolute;width:clamp(95px,20vw,175px);height:clamp(95px,20vw,175px);pointer-events:none;z-index:3;opacity:.93}
+    .tl{top:-6px;left:-6px}.tr{top:-6px;right:-6px;transform:scaleX(-1)}
+    .bl{bottom:-6px;left:-6px;transform:scaleY(-1)}.br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
+    .divider{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin-bottom:16px}
+    .divider::before,.divider::after{content:'';height:1px;width:clamp(40px,12vw,85px);background:linear-gradient(90deg,transparent,rgba(200,157,124,.85),transparent)}
+    .divider.bot{margin:20px 0 0}
+    .rev{opacity:0;transform:translateY(14px);transition:.8s ease}
+    .card-box.show .rev{opacity:1;transform:none}
+    .d1{transition-delay:.15s}.d2{transition-delay:.35s}.d3{transition-delay:.55s}.d4{transition-delay:.75s}.d5{transition-delay:.95s}.d6{transition-delay:1.15s}.d7{transition-delay:1.35s}
+    .salute{font:400 clamp(2.4rem,7vw,3.7rem)/1.15 'Great Vibes',cursive;color:var(--rose);margin-bottom:20px}
+    .body{max-width:610px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+    .body p{font-size:clamp(1.12rem,2.4vw,1.35rem);line-height:1.7;font-weight:500}
+    .wish{font-weight:600;margin-top:4px}
+    .quote{font:clamp(1.85rem,5vw,2.6rem)/1.3 'Great Vibes',cursive;color:var(--rose);margin:20px 0 22px}
+    .heart{display:inline-block;color:#b84b4d;font-family:Georgia,serif;font-size:.85em;animation:beat 2s infinite}
+    @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.22)}40%{transform:scale(1)}60%{transform:scale(1.15)}}
+    .sign{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-right:clamp(0px,3vw,28px)}
+    .sign .warm{font-size:clamp(1.1rem,2.2vw,1.28rem);font-style:italic;color:var(--soft)}
+    .sign .team{font-size:clamp(1.2rem,2.4vw,1.4rem);font-weight:600;color:var(--rose)}
+    .actions{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);z-index:80;background:rgba(139,70,71,.95);
+           color:#fffaf7;padding:10px 20px;border-radius:99px;font:500 12px 'Montserrat',sans-serif;opacity:0;pointer-events:none;transition:.3s;text-align:center;max-width:90vw}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:600px){.sign{align-items:center;text-align:center;padding:0}}
+    @media print{#petals,.music-btn,.actions,.intro{display:none!important}.card-box{display:block!important;opacity:1!important;transform:none!important}.rev{opacity:1!important;transform:none!important}body{background:#fff}.card{box-shadow:none}}
+  </style>
+</head>
+<body>
+  <canvas id="petals"></canvas>
+  <button class="music-btn" id="musicBtn" type="button">♪ Music: Off</button>
+
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <g id="rose">
+        <path d="M24 98C10 122 18 152 40 166 48 144 42 114 24 98Z" fill="#a8bca9" opacity=".82"/>
+        <path d="M98 24C122 10 152 18 166 40 144 48 114 42 98 24Z" fill="#a8bca9" opacity=".82"/>
+        <path d="M62 84C44 108 48 134 68 142 78 122 76 98 62 84Z" fill="#89a28d" opacity=".72"/>
+        <path d="M84 62C108 44 134 48 142 68 122 78 98 76 84 62Z" fill="#89a28d" opacity=".72"/>
+        <circle cx="92" cy="38" r="20" fill="#f3c6c2"/><circle cx="92" cy="38" r="14" fill="#e6a49f"/>
+        <path d="M83 38C83 30 99 28 100 37 101 44 88 46 87 38" stroke="#c07372" stroke-width="1.8" fill="none"/>
+        <circle cx="38" cy="94" r="19" fill="#f3c6c2"/><circle cx="38" cy="94" r="13" fill="#e6a49f"/>
+        <path d="M30 94C30 86 45 85 46 93 47 100 35 102 34 94" stroke="#c07372" stroke-width="1.8" fill="none"/>
+        <circle cx="52" cy="52" r="34" fill="#f6d2ce"/><circle cx="52" cy="52" r="26" fill="#ecb0aa"/>
+        <circle cx="52" cy="52" r="18" fill="#df918d"/><circle cx="52" cy="52" r="10" fill="#ca7674"/>
+        <path d="M37 52C36 37 64 34 67 50 70 64 46 70 41 56 38 45 57 41 59 52 60 58 49 60 48 53" stroke="#fff2ef" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="128" cy="52" r="6" fill="#e8a7a3"/><circle cx="52" cy="128" r="6" fill="#e8a7a3"/>
+        <circle cx="106" cy="78" r="2.2" fill="#c89d7c"/><circle cx="78" cy="106" r="2.2" fill="#c89d7c"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="stage">
+    <section class="intro" id="intro">
+      <p class="kicker">A Special Farewell Note</p>
+      <h1>For Ms. Maleesha</h1>
+      <p class="sub">With heartfelt wishes from Kapu Ela Office Staff</p>
+      <div class="env-wrap" id="envWrap" role="button" tabindex="0">
+        <div class="env">
+          <div class="letter"><span>Ms. Maleesha</span><small>Warmest Wishes</small></div>
+          <div class="front"></div>
+          <div class="flap"></div>
+          <div class="seal"><span>M</span></div>
+        </div>
+      </div>
+      <button class="btn btn-primary open-btn" id="openBtn" type="button">Open Your Card ✿</button>
+    </section>
+
+    <section class="card-box" id="cardBox">
+      <article class="card">
+        <svg class="corner tl" viewBox="0 0 200 200"><use href="#rose"/></svg>
+        <svg class="corner tr" viewBox="0 0 200 200"><use href="#rose"/></svg>
+        <svg class="corner bl" viewBox="0 0 200 200"><use href="#rose"/></svg>
+        <svg class="corner br" viewBox="0 0 200 200"><use href="#rose"/></svg>
+        <div class="frame1">
+          <div class="frame2">
+            <div class="divider rev d1">✦ ✿ ✦</div>
+            <h2 class="salute rev d1">Dear Ms. Maleesha,</h2>
+            <div class="body">
+              <p class="rev d2">Every goodbye comes with beautiful memories. Thank you for being a wonderful part of our team and for all the little things you have done along the way.</p>
+              <p class="rev d3">As you step into a new chapter of your life, we wish you nothing but happiness, success, and countless wonderful opportunities.</p>
+              <p class="rev d4">May your new beginnings bring exciting experiences, personal growth, and great achievements. May every step ahead lead you to something beautiful.</p>
+              <p class="wish rev d5">Wishing you all the very best for this new journey!</p>
+            </div>
+            <div class="quote rev d6">Once a part of our team, always a part of our memories! <span class="heart">❤</span></div>
+            <div class="sign rev d7">
+              <span class="warm">Best Wishes &amp; Warm Regards,</span>
+              <span class="team">Kapu Ela Office Staff</span>
+            </div>
+            <div class="divider bot rev d7">✦ ✿ ✦</div>
+          </div>
+        </div>
+      </article>
+      <div class="actions rev d7">
+        <button class="btn btn-primary" id="showerBtn" type="button">🌸 Shower Warm Wishes</button>
+        <button class="btn btn-sec" id="printBtn" type="button">🖨️ Save / Print</button>
+        <button class="btn btn-sec" id="replayBtn" type="button">✉️ Replay</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const cv=document.getElementById('petals'),ctx=cv.getContext('2d');
+    let W=0,H=0,petals=[],burst=[];
+    const cols=['rgba(236,174,169,.72)','rgba(244,200,196,.75)','rgba(221,145,142,.62)','rgba(247,220,214,.78)'];
+    function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+    const mkP=r=>({x:Math.random()*W,y:r?Math.random()*H:-20,s:7+Math.random()*10,vy:.45+Math.random()*.85,vx:-.3+Math.random()*.6,ph:Math.random()*6.28,ps:.015,rt:Math.random()*6.28,rs:-.02+Math.random()*.04,c:cols[Math.random()*cols.length|0]});
+    function spawn(x,y,n=34){for(let i=0;i<n;i++){const a=6.28*i/n+(Math.random()-.5)*.5,sp=2+Math.random()*5,h=Math.random()<.3;burst.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.2,g:.07,s:h?12:8+Math.random()*6,rt:Math.random()*6.28,rs:.08,al:1,h,c:h?'rgba(186,82,84,.9)':cols[Math.random()*cols.length|0]})}}
+    function drawP(x,y,s,r,c,a){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,-s);ctx.bezierCurveTo(s*.9,-s*.5,s*.85,s*.75,0,s);ctx.bezierCurveTo(-s*.85,s*.75,-s*.9,-s*.5,0,-s);ctx.fill();ctx.restore()}
+    function drawH(x,y,s,r,c,a){ctx.save();ctx.translate(x,y);ctx.rotate(r*.2);ctx.globalAlpha=a;ctx.fillStyle=c;const k=s*.5;ctx.beginPath();ctx.moveTo(0,k*.4);ctx.bezierCurveTo(0,-k*.3,-k,-k*.3,-k,k*.3);ctx.bezierCurveTo(-k,k*.9,0,k*1.25,0,k*1.55);ctx.bezierCurveTo(0,k*1.25,k,k*.9,k,k*.3);ctx.bezierCurveTo(k,-k*.3,0,-k*.3,0,k*.4);ctx.fill();ctx.restore()}
+    resize();for(let i=0;i<20;i++)petals.push(mkP(true));addEventListener('resize',resize);
+    (function loop(){
+      ctx.clearRect(0,0,W,H);
+      petals.forEach((p,i)=>{p.ph+=p.ps;p.x+=p.vx+Math.sin(p.ph)*.5;p.y+=p.vy;p.rt+=p.rs;if(p.y>H+25)petals[i]=mkP(false);drawP(p.x,p.y,p.s,p.rt,p.c,.85)});
+      for(let i=burst.length-1;i>=0;i--){const b=burst[i];b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.al-=.01;if(b.al<=0){burst.splice(i,1);continue}b.h?drawH(b.x,b.y,b.s,b.rt,b.c,b.al):drawP(b.x,b.y,b.s,b.rt,b.c,b.al)}
+      requestAnimationFrame(loop)
+    })();
+
+    let ac=null,on=false,tm=null,ni=0;
+    const notes=[523.25,659.25,783.99,987.77,440,523.25,659.25,783.99,349.23,440,523.25,659.25,392,493.88,587.33,783.99];
+    function initA(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume()}
+    function tone(f,d=2.2,v=.05){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+    const mBtn=document.getElementById('musicBtn');
+    mBtn.onclick=()=>{on=!on;mBtn.textContent=on?'♪ Music: On':'♪ Music: Off';if(on){initA();tone(notes[ni++%notes.length]);tm=setInterval(()=>{if(on)tone(notes[ni++%notes.length])},950)}else clearInterval(tm)};
+
+    const intro=document.getElementById('intro'),env=document.getElementById('envWrap'),box=document.getElementById('cardBox'),toast=document.getElementById('toast');
+    let opened=false,tTm=null,wi=0;
+    const msgs=['Warmest wishes sent to Ms. Maleesha! 🌸','Wishing you happiness & endless success! ✨','Always a part of our memories! ❤️','May every step ahead lead to something beautiful! 🌹'];
+    function openCard(){
+      if(opened)return;opened=true;env.classList.add('open');initA();
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>tone(f,2,.055),i*100));
+      const r=env.getBoundingClientRect();spawn(r.left+r.width/2,r.top+r.height/2,40);
+      setTimeout(()=>{intro.classList.add('hide');box.classList.add('visible');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('show')))},720);
+    }
+    env.onclick=openCard;document.getElementById('openBtn').onclick=openCard;
+    document.getElementById('showerBtn').onclick=()=>{
+      const r=document.getElementById('showerBtn').getBoundingClientRect();
+      spawn(r.left+r.width/2,r.top,36);spawn(W*.25,H*.35,16);spawn(W*.75,H*.35,16);
+      initA();tone(783.99,1.5);setTimeout(()=>tone(1046.5,1.6),90);
+      toast.textContent=msgs[wi++%msgs.length];toast.classList.add('show');clearTimeout(tTm);tTm=setTimeout(()=>toast.classList.remove('show'),2500);
+    };
+    document.getElementById('printBtn').onclick=()=>window.print();
+    document.getElementById('replayBtn').onclick=()=>{opened=false;box.classList.remove('show');setTimeout(()=>{box.classList.remove('visible');env.classList.remove('open');intro.classList.remove('hide')},450)};
+  </script>
+</body>
+</html>
